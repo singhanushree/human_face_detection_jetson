@@ -1,0 +1,30 @@
+FROM nvcr.io/nvidia/l4t-base:r32.6.1
+
+# Install necessary packages
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    python3-dev \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the requirements files
+COPY requirements.txt requirements-jetson.txt ./
+
+# Install Python dependencies
+RUN pip3 install --no-cache-dir -r requirements.txt \
+    && pip3 install --no-cache-dir -r requirements-jetson.txt
+
+# Copy the application code
+COPY ./app /app
+
+# Expose the port for the Streamlit app
+EXPOSE 8501
+
+# Command to run the Streamlit app
+CMD ["streamlit", "run", "streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
