@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "human_face_detection_jetson"
+version = "0.1.0"
+description = "A Streamlit application for human face detection simulating CPU computing power on NVIDIA Jetson Orin."
+authors = ["Anushree Singh <your_email@example.com>"]
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+streamlit = "^1.0"
+opencv-python = "^4.5"
+numpy = "^1.21"
+Pillow = "^8.0"
+tensorflow = "^2.6"
+torch = "^1.9"
+torchvision = "^0.10"
+mtcnn = "^0.1.0"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
